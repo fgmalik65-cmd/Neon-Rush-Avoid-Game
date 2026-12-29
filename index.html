@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>NEON RUSH</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050713;color:#fff;font-family:Arial,sans-serif;overflow:hidden}#app{height:100dvh;display:flex;align-items:center;justify-content:center;padding:10px}
+.shell{position:relative;width:min(100%,480px);height:min(96dvh,820px);overflow:hidden;border:1px solid #28365a;border-radius:24px;background:radial-gradient(ellipse at 50% 25%,#202e57 0,#0a1025 45%,#050713 100%);box-shadow:0 0 35px #3155a455}
+#scene{position:absolute;inset:0;width:100%;height:100%}.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.hidden{display:none!important}.brand{font-size:clamp(38px,11vw,60px);font-weight:1000;letter-spacing:5px;text-shadow:0 0 12px #5cecff,0 0 32px #377bff;animation:pop .9s ease both}.sub{color:#a9c8ff;letter-spacing:4px;font-size:12px;margin-top:7px}
+@keyframes pop{0%{opacity:0;transform:scale(.55) translateY(20px);filter:blur(8px)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1);filter:blur(0)}}
+.loader{width:75%;height:8px;background:#18213c;border-radius:20px;margin-top:35px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#28e7ff,#9b6dff);box-shadow:0 0 14px #4aeaff}
+.menuTitle{font-size:38px;letter-spacing:4px;font-weight:900;text-shadow:0 0 18px #31dfff;margin-bottom:5px}.tag{color:#9db5e4;font-size:12px;letter-spacing:3px;margin-bottom:25px}
+button{border:1px solid #4d75b7;color:white;background:linear-gradient(135deg,#203f75,#172344);padding:13px 22px;border-radius:13px;font-weight:800;font-size:15px;letter-spacing:1px;min-width:185px;margin:6px;box-shadow:0 5px 16px #0006}
+button.primary{background:linear-gradient(110deg,#22d8f3,#5c73ff);color:#07101f;border:0;font-size:18px;padding:16px 28px}
+button:active{transform:scale(.97)}.top{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;z-index:4}.pill{background:#101a32cc;border:1px solid #354a74;border-radius:20px;padding:8px 12px;font-size:12px}
+.panel{background:#0d1730ee;border:1px solid #49628f;border-radius:18px;padding:20px;width:100%;max-width:330px}.panel h2{margin:0 0 10px}.muted{color:#9aadd0;font-size:13px;line-height:1.5}.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.row button{min-width:120px}.hud{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;z-index:3;font-weight:bold;text-shadow:0 2px 5px #000}
+#gameControls{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:space-between;padding:0 20px;z-index:3}#gameControls button{min-width:85px;background:#15264bd9}
+small{color:#8799bd}
+</style></head><body><div id="app"><div class="shell"><canvas id="scene"></canvas>
+<div id="intro" class="screen"><div class="brand">NEON<br>RUSH</div><div class="sub">RUN • DODGE • SURVIVE</div><div class="loader"><div id="fill" class="fill"></div></div><small id="loadText" style="margin-top:10px">LOADING 0%</small><small style="position:absolute;bottom:22px">MADE WITH MALIK BASIT</small></div>
+<div id="home" class="screen hidden"><div class="top"><div class="pill">🪙 <span id="coins">0</span></div><button style="min-width:auto;margin:0;padding:8px 12px" id="musicBtn">♫ ON</button></div><div class="menuTitle">NEON RUSH</div><div class="tag">THE CITY NEVER SLEEPS</div><button class="primary" id="play">▶ PLAY</button><div class="row"><button id="shop">🛍 SHOP</button><button id="missions">★ MISSIONS</button></div><button id="settings">⚙ SETTINGS</button><small style="position:absolute;bottom:20px">MADE WITH MALIK BASIT</small></div>
+<div id="shopScreen" class="screen hidden"><div class="panel"><h2>CHARACTER SHOP</h2><p class="muted">Choose your runner. More characters can be added in future updates.</p><div class="row"><button data-skin="cyan">CYAN</button><button data-skin="violet">VIOLET</button></div><p class="muted" id="skinText">Selected: CYAN</p><button class="primary back">BACK</button></div></div>
+<div id="missionScreen" class="screen hidden"><div class="panel"><h2>MISSIONS</h2><p class="muted">Daily challenge: survive for 30 seconds.<br>Reward: 100 coins (prototype reward).</p><p class="muted">Best score: <b id="bestMission">0</b></p><button class="primary back">BACK</button></div></div>
+<div id="settingsScreen" class="screen hidden"><div class="panel"><h2>SETTINGS</h2><p class="muted">Sound and music</p><button id="soundToggle">SOUND: ON</button><p class="muted">This prototype uses original generated synth audio.</p><button class="primary back">BACK</button></div></div>
+<div id="gameScreen" class="hidden"><div class="hud"><span>SCORE <b id="score">0</b></span><span>BEST <b id="best">0</b></span><button id="pause" style="min-width:auto;margin:0;padding:7px 12px">Ⅱ</button></div><div id="gameControls"><button id="left">◀</button><button id="right">▶</button></div></div>
+<div id="pauseScreen" class="screen hidden"><div class="panel"><h2>PAUSED</h2><button class="primary" id="resume">RESUME</button><button class="back" id="quit">MAIN MENU</button></div></div>
+<div id="overScreen" class="screen hidden"><div class="panel"><h2>RUN OVER</h2><p class="muted">Your score: <b id="finalScore">0</b></p><button class="primary" id="retry">TRY AGAIN</button><button class="back" id="homeBtn">MAIN MENU</button></div></div>
+</div></div>
+<script>
+const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d'),shell=document.querySelector('.shell');
+let W=450,H=780;function size(){canvas.width=W;canvas.height=H}size();
+const ids=['intro','home','shopScreen','missionScreen','settingsScreen','gameScreen','pauseScreen','overScreen'];
+function show(id){ids.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+let audioCtx=null,music=true,sound=true,osc=null,gain=null;
+function audioStart(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();gain=audioCtx.createGain();gain.gain.value=.025;gain.connect(audioCtx.destination);let o=audioCtx.createOscillator();o.type='triangle';o.frequency.value=110;o.connect(gain);o.start();osc=o;setInterval(()=>{if(osc&&music&&sound&&audioCtx){osc.frequency.setTargetAtTime([110,146.8,164.8,130.8][Math.floor(Math.random()*4)],audioCtx.currentTime,.12)}},420)}if(audioCtx.state==='suspended')audioCtx.resume()}
+let coins=Number(localStorage.nr_coins||0),best=Number(localStorage.nr_best||0),score=0,player={x:205,y:625,w:40,h:50},obstacles=[],running=false,paused=false,tick=0,dir=0,skin='#39e8ff';
+function refresh(){document.getElementById('coins').textContent=coins;document.getElementById('best').textContent=best;document.getElementById('bestMission').textContent=best}
+refresh();
+let stars=Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H,s:1+Math.random()*2}));
+function bg(){ctx.clearRect(0,0,W,H);let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c1632');g.addColorStop(1,'#050713');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);stars.forEach(s=>{ctx.fillStyle='#7a9bd0';ctx.globalAlpha=.35;ctx.fillRect(s.x,s.y,s.s,s.s);ctx.globalAlpha=1;s.y+=.7;if(s.y>H)s.y=0});ctx.strokeStyle='#26365c';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(45,0);ctx.lineTo(160,H);ctx.moveTo(405,0);ctx.lineTo(290,H);ctx.stroke();for(let y=0;y<H;y+=70){ctx.strokeStyle='#17284a';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}}
+function draw(){bg();if(running&&!paused){tick++;player.x+=dir*6;player.x=Math.max(10,Math.min(W-50,player.x));if(tick%38===0){let w=34+Math.random()*45;obstacles.push({x:Math.random()*(W-w),y:-55,w,h:25+Math.random()*30,v:4+Math.min(5,score/160)})}obstacles.forEach(o=>o.y+=o.v);obstacles=obstacles.filter(o=>o.y<H+50);for(let o of obstacles){ctx.shadowBlur=15;ctx.shadowColor='#ff426e';ctx.fillStyle='#ff426e';ctx.fillRect(o.x,o.y,o.w,o.h);ctx.shadowBlur=0;if(player.x<o.x+o.w&&player.x+player.w>o.x&&player.y<o.y+o.h&&player.y+player.h>o.y){endGame();break}}score++;document.getElementById('score').textContent=score;if(score>best){best=score;localStorage.nr_best=best;document.getElementById('best').textContent=best}}
+ctx.shadowBlur=20;ctx.shadowColor=skin;ctx.fillStyle=skin;ctx.fillRect(player.x,player.y,player.w,player.h);ctx.fillStyle='#09152b';ctx.fillRect(player.x+8,player.y+10,24,9);ctx.fillStyle='#d7faff';ctx.fillRect(player.x+8,player.y+37,24,5);ctx.shadowBlur=0;requestAnimationFrame(draw)}
+function start(){audioStart();score=0;tick=0;obstacles=[];player.x=205;dir=0;document.getElementById('score').textContent=0;running=true;paused=false;show('gameScreen')}
+function endGame(){running=false;coins+=Math.floor(score/10);localStorage.nr_coins=coins;refresh();document.getElementById('finalScore').textContent=score;show('overScreen')}
+function setDir(d){dir=d}
+['left','right'].forEach((id,i)=>{let b=document.getElementById(id);b.onpointerdown=()=>setDir(i?1:-1);b.onpointerup=b.onpointerleave=()=>setDir(0)});
+document.getElementById('play').onclick=start;document.getElementById('retry').onclick=start;document.getElementById('pause').onclick=()=>{paused=true;show('pauseScreen')};document.getElementById('resume').onclick=()=>{paused=false;show('gameScreen')};document.getElementById('quit').onclick=document.getElementById('homeBtn').onclick=()=>{running=false;show('home');refresh()};
+document.getElementById('shop').onclick=()=>show('shopScreen');document.getElementById('missions').onclick=()=>show('missionScreen');document.getElementById('settings').onclick=()=>show('settingsScreen');
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>show('home'));
+document.querySelectorAll('[data-skin]').forEach(b=>b.onclick=()=>{skin=b.dataset.skin==='violet'?'#b879ff':'#39e8ff';document.getElementById('skinText').textContent='Selected: '+b.dataset.skin.toUpperCase()});
+function musicLabel(){document.getElementById('musicBtn').textContent='♫ '+(music?'ON':'OFF');document.getElementById('soundToggle').textContent='SOUND: '+(sound?'ON':'OFF')}
+document.getElementById('musicBtn').onclick=()=>{music=!music;if(gain)gain.gain.value=music&&sound?.025:0;musicLabel()};document.getElementById('soundToggle').onclick=()=>{sound=!sound;if(gain)gain.gain.value=music&&sound?.025:0;musicLabel()};
+let progress=0;let load=setInterval(()=>{progress=Math.min(100,progress+4+Math.random()*8);document.getElementById('fill').style.width=progress+'%';document.getElementById('loadText').textContent='LOADING '+Math.floor(progress)+'%';if(progress>=100){clearInterval(load);setTimeout(()=>show('home'),500)}},90);
+musicLabel();draw();
+</script></body></html>
